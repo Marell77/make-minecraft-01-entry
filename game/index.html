@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH — the sky island is falling</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-state="title">
+<canvas id="scene"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <section class="hud-block hud-crystals">
+    <h2>Sun Crystals</h2>
+    <p class="hud-big"><span id="crystal-count">0</span><span class="hud-dim">/12</span></p>
+    <div id="crystal-pips" class="pips"></div>
+  </section>
+
+  <section class="hud-block hud-clock">
+    <h2>Next Crumbles</h2>
+    <p class="hud-big" id="crumble-time">0:30</p>
+    <p class="hud-note">Ring <span id="island-size">18</span> · <span id="blocks-broken">0</span> blocks freed</p>
+  </section>
+
+  <section class="hud-block hud-inventory">
+    <h2>Carried Blocks</h2>
+    <ul id="inventory-list"></ul>
+  </section>
+
+  <div id="crosshair"></div>
+  <p id="toast"></p>
+</div>
+
+<main id="title-screen" class="overlay">
+  <div class="title-inner">
+    <p class="kicker">A floating voxel island · one last sunset</p>
+    <h1>RUNTUH</h1>
+    <p class="lede">The rim of the sky island gives way every thirty seconds.
+      Gather <strong>12 Sun Crystals</strong> before the ground beneath you is gone.</p>
+    <div class="title-actions">
+      <button id="play-button" type="button">Step onto the island</button>
+      <span class="hint">WASD move · mouse look · left click mine · right click build</span>
+    </div>
+    <ul class="controls">
+      <li><kbd>W A S D</kbd><span>walk the rim</span></li>
+      <li><kbd>Space</kbd><span>jump</span></li>
+      <li><kbd>Shift</kbd><span>run</span></li>
+      <li><kbd>1 2 3</kbd><span>choose a block</span></li>
+      <li><kbd>LMB</kbd><span>break a block</span></li>
+      <li><kbd>RMB</kbd><span>place a block</span></li>
+      <li><kbd>Esc</kbd><span>release the mouse</span></li>
+    </ul>
+  </div>
+</main>
+
+<main id="end-screen" class="overlay">
+  <div class="end-card">
+    <p class="kicker" id="end-kicker">The rim gave way</p>
+    <h1 id="end-title">You fell</h1>
+    <p id="end-reason" class="lede"></p>
+    <p class="end-stats"><span id="end-crystals">0</span> crystals · <span id="end-crumbles">0</span> crumbles survived</p>
+    <button id="restart-button" type="button">Fall again <kbd>R</kbd></button>
+  </div>
+</main>
+
+<main id="pause-screen" class="overlay">
+  <div class="end-card">
+    <p class="kicker">Held breath</p>
+    <h1>The dusk waits</h1>
+    <p class="lede">Click to return to the island.</p>
+    <button id="resume-button" type="button">Keep going</button>
+  </div>
+</main>
+
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
